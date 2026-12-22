@@ -1,0 +1,43 @@
+[package]
+name = "raspalert"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Raspberry Shake earthquake alert"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/TSC598/RaspAlert"
+publish = false
+authors = ["TSC598"]
+
+[dependencies]
+chrono = "0.4.45"
+dirs = "7.0.0"
+earcutr = "0.5.0"
+eframe = { version = "0.37.0", default-features = false, features = ["wgpu", "x11", "wayland", "links", "clipboard", "default_fonts"] }
+egui = "0.37.0"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+rfd = "0.18.0"
+roxmltree = "0.21.2"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+[target.'cfg(windows)'.dependencies]
+ureq = { version = "3.5.2", default-features = false, features = ["native-tls-no-default", "gzip"] }
+windows-sys = { version = "0.61.2", features = ["Win32_Media_Audio", "Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_System_LibraryLoader"] }
+raw-window-handle = "0.6.2"
+
+[target.'cfg(not(windows))'.dependencies]
+ureq = { version = "3.5.2", default-features = false, features = ["rustls", "gzip"] }
+# Waylandのタイトルバー
+winit = { version = "0.30.13", features = ["wayland-csd-adwaita"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[build-dependencies]
+winresource = "0.1.34"

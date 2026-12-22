@@ -1,0 +1,92 @@
+RaspAlert - data and asset notices
+==================================
+
+Scope of the MIT License
+------------------------
+The MIT License (LICENSE) covers the RaspAlert program code only. Bundled data,
+fonts and third-party libraries keep their own licenses, listed below and in the
+other files of this folder.
+
+Unofficial program
+------------------
+RaspAlert is an unofficial program made by an individual. It is not affiliated
+with, endorsed by or sponsored by Raspberry Shake, S.A. The Raspberry Shake
+name, logo and icon are registered trademarks of Raspberry Shake, S.A. and are
+used only to credit the data source. The RaspAlert icon (a navy disc with a white
+seismic waveform between red wave arcs) is RaspAlert's own design.
+
+Earthquake data
+---------------
+Data powered by Raspberry Shake, S.A., a citizen-science project.
+Please visit raspberryshake.org and join the Citizen Science Community today!
+DOI: https://doi.org/10.7914/SN/AM
+The data is fetched at run time from the Raspberry Shake QuakeLink server;
+no earthquake data is bundled with this program.
+
+Raspberry Shake logo
+--------------------
+Logo and Graphics by Raspberry Shake S.A. is licensed under CC BY-ND 4.0
+(https://creativecommons.org/licenses/by-nd/4.0/). Used unmodified
+(source: https://raspberryshake.org/media-kit/). The CC license does not
+grant trademark rights; the logo is shown only as a data-source credit.
+
+Plate boundaries
+----------------
+Contains information from "World tectonic plates and boundaries"
+(https://github.com/fraxen/tectonicplates) by Hugo Ahlenius, Nordpil,
+which is made available under the Open Data Commons Attribution License
+(ODC-By) v1.0: https://opendatacommons.org/licenses/by/1-0/
+The full license text is in ODC-By-1.0.txt.
+
+That dataset is a conversion of the data published in:
+Bird, P. (2003), An updated digital model of plate boundaries,
+Geochemistry Geophysics Geosystems, 4(3), 1027, doi:10.1029/2001GC000252.
+Credit: Hugo Ahlenius, Nordpil and Peter Bird.
+
+The plate boundary lines embedded in RaspAlert (inside its map data, map.json)
+are a derivative of that dataset: only the boundary lines were kept and the
+coordinates were rounded to 0.001 degrees. This derivative is likewise made
+available under the ODC Attribution License v1.0.
+
+Land, lakes, country borders and city names
+-------------------------------------------
+Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.
+Natural Earth data is in the public domain.
+
+Japanese region names
+---------------------
+Japanese Flinn-Engdahl region names are looked up from latitude and longitude
+with the same tables as LL2FERC (https://github.com/Ichihai1415/LL2FERC),
+which WorldQuakeViewer uses. LL2FERC: MIT License, Copyright (c) 2023
+Ichihai1415; see LL2FERC-LICENSE.txt. As that license notes, it does not
+apply to each piece of data:
+- Region code grid (1 degree): USGS Geoserve Regions Endpoint
+  (https://earthquake.usgs.gov/ws/geoserve/regions.php), retrieved 2023-04-29/30.
+  USGS-authored data is in the U.S. public domain.
+- Japanese names: Japan Meteorological Agency, "Disaster prevention
+  information XML format, technical material, individual code tables"
+  (http://xml.kishou.go.jp/tec_material.html), file of 2022-11-18.
+  Source: Japan Meteorological Agency.
+
+Notification sound
+------------------
+The built-in detection sound is a remake of "Ringtone 021" by Universfield
+(https://pixabay.com/sound-effects/ringtone-021-365652/), used under the Pixabay
+Content License (https://pixabay.com/service/license-summary/). The melody and
+rhythm follow the original; the sound itself was newly synthesized for RaspAlert
+and does not contain the original recording.
+The sound (assets/detect.wav in the source code) is not covered by the MIT
+License. It may not be sold or distributed on its own, apart from RaspAlert.
+
+Fonts
+-----
+Noto Sans CJK JP (subset), SIL Open Font License 1.1; see OFL-NotoSansCJK.txt.
+Fonts bundled by the egui library (Ubuntu-Light, Hack, emoji-icon-font,
+Noto Emoji, egui-icons) keep their own licenses; see egui-fonts/.
+
+Libraries
+---------
+The Rust libraries built into RaspAlert and their licenses are listed in
+THIRD-PARTY.html. option-ext 0.2.0 (MPL-2.0) is used unmodified; its source
+code is available at https://crates.io/crates/option-ext/0.2.0
+(repository: https://github.com/soc/option-ext).
