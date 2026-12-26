@@ -74,6 +74,12 @@ fn render(tpl: &str, vars: &[(&str, String)]) -> String {
     out.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
+/// 発表した機関の名前。機関名が無いときだけRaspberry Shakeとする
+fn source(e: &Event, lang: &str) -> String {
+    let a = e.agency.trim();
+    if a.is_empty() { word("source", lang).to_string() } else { a.to_string() }
+}
+
 pub fn text(s: &Settings, e: &Event, kind: &str, tpl: Option<&str>) -> String {
     let lang = s.tts_lang.as_str();
     let (date, tz) = match s.time_mode.as_str() {
@@ -94,7 +100,7 @@ pub fn text(s: &Settings, e: &Event, kind: &str, tpl: Option<&str>) -> String {
     let mile = s.depth_unit == "mi";
     let depth = if mile { e.depth * 0.621371 } else { e.depth };
     let vars = [
-        ("source", word("source", lang).to_string()),
+        ("source", source(e, lang)),
         ("agency", e.agency.clone()),
         ("tz", tz.to_string()),
         ("month", mo.to_string()),
@@ -204,6 +210,24 @@ pub fn speak(cmd: &str, text: &str, mut sent: impl FnMut()) -> Result<(), Fail> 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn source_is_agency() {
+        let row = |a: &str| {
+            let r = format!("rs1;2026-12-25 22:00:00.0;2026-12-25 21:52:23.0;5.5;mb;0.89;119.93;10;;{a};M;;Minahassa Peninsula, Sulawesi");
+            Event::parse(&r).unwrap()
+        };
+        let mut s = Settings::default();
+        for (lang, name) in [("ja", "ラズベリーシェイク"), ("en", "Raspberry Shake"), ("zh", "Raspberry Shake"), ("ko", "라즈베리 셰이크")] {
+            s.tts_lang = lang.into();
+            for kind in ["new", "upd"] {
+                assert!(text(&s, &row("GFZ"), kind, None).starts_with("GFZ"));
+                assert!(!text(&s, &row("GFZ"), kind, None).contains(name));
+                assert!(text(&s, &row(""), kind, None).starts_with(name));
+            }
+        }
+    }
+
     /// RASPALERT_SAMPLE：QuakeLinkのtext形式のファイル
     #[test]
     fn sample() {
@@ -233,7 +257,7 @@ mod send_tests {
     fn run() {
         let Ok(cmd) = std::env::var("RASPALERT_CMD") else { return };
         let t = std::env::var("RASPALERT_TEXT")
-            .unwrap_or_else(|_| "ラズベリーシェイクが暫定マグニチュード6.7の地震を検知しました。A&B \"引用\" 100%".into());
+            .unwrap_or_else(|_| "USGSが暫定マグニチュード6.7の地震を検知しました。A&B \"引用\" 100%".into());
         assert!(super::speak(&cmd, &t, || println!("送信")).is_ok());
     }
 }
